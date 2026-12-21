@@ -1,0 +1,22 @@
+{
+  "name": "tarek-creations-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Tarek Darwish (Tarek Creations) — 3D liquid-glass portfolio for games, 3D art and achievements.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "optimize-images": "node scripts/optimize-images.mjs"
+  },
+  "dependencies": {
+    "gsap": "3.12.5",
+    "lenis": "1.1.18",
+    "three": "0.169.0"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6",
+    "vite": "^5.4.21"
+  }
+}

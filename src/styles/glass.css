@@ -1,0 +1,48 @@
+/* ===== Liquid glass system =====
+   .glass         — frosted panel with refracted rim + moving specular highlight
+   --mx / --my    — pointer position (set by core/glass.js) drives the highlight */
+.glass {
+  --mx: 50%; --my: 0%;
+  position: relative;
+  background:
+    radial-gradient(120% 80% at var(--mx) var(--my), rgba(255,255,255,.10), transparent 45%),
+    linear-gradient(160deg, rgba(160, 190, 255, .10), rgba(120, 150, 255, .03) 50%, rgba(43, 212, 74, .04));
+  backdrop-filter: blur(var(--glass-blur)) saturate(170%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(170%);
+  border-radius: var(--r-lg);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.22),
+    inset 0 -1px 0 rgba(255,255,255,.04),
+    inset 0 0 30px rgba(120, 160, 255, .06),
+    0 24px 60px -24px rgba(0, 0, 0, .7);
+  isolation: isolate;
+}
+/* gradient rim — the "liquid" edge that catches light */
+.glass::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; z-index: 2;
+  background: conic-gradient(from var(--rim, 210deg) at 50% 50%,
+    rgba(255,255,255,.55), rgba(61,123,255,.25) 18%, rgba(255,255,255,.08) 35%,
+    rgba(43,212,74,.30) 55%, rgba(255,255,255,.06) 72%, rgba(229,165,48,.25) 88%, rgba(255,255,255,.55));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+/* specular streak */
+.glass::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1; opacity: .7;
+  background: linear-gradient(115deg, transparent 20%, rgba(255,255,255,.07) 28%, transparent 36%);
+  mix-blend-mode: screen;
+}
+.glass--strong { background-color: var(--glass-fill-strong); }
+.glass--round { border-radius: var(--r-xl); }
+
+@property --rim { syntax: '<angle>'; inherits: false; initial-value: 210deg; }
+.glass--alive::before { animation: rim-spin 9s linear infinite; }
+@keyframes rim-spin { to { --rim: 570deg; } }
+
+/* 3D tilt container */
+.tilt { transform-style: preserve-3d; will-change: transform; transition: transform .6s var(--ease-out); }
+.tilt__layer { transform: translateZ(var(--z, 40px)); }
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass { background-color: rgba(14, 22, 58, .92); }
+}

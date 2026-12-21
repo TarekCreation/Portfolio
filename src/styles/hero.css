@@ -1,0 +1,22 @@
+/* HERO — self-contained; swap with your own hero styles if you have them */
+.hero { position: relative; min-height: 100svh; display: grid; align-items: center; padding: 8rem var(--gutter) 5rem; }
+.hero__inner { width: 100%; display: grid; gap: 1.6rem; justify-items: start; }
+.hero__badge { display: inline-flex; align-items: center; gap: .6rem; padding: .5rem 1rem .5rem .55rem; border-radius: var(--r-pill); text-decoration: none; font-size: var(--step--1); font-weight: 500; }
+.hero__badge-icon { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; color: #241500; background: linear-gradient(135deg, #FFE08A, var(--gold) 50%, #B97B12); box-shadow: 0 0 16px rgba(245,196,81,.6); }
+.hero__badge-icon svg { width: 15px; height: 15px; }
+.hero__title { font-size: clamp(3.2rem, 1.2rem + 8vw, 8.4rem); font-weight: 800; letter-spacing: -0.045em; line-height: .9; }
+.hero__line { display: block; overflow: hidden; padding: .02em 0 .06em; }
+.hero__line > span { display: inline-block; }
+.hero__outline { color: transparent; -webkit-text-stroke: 2px var(--text); background: linear-gradient(90deg, var(--leaf), var(--volt)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; -webkit-text-stroke: 0; }
+.hero__roles { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem; font-size: var(--step-1); color: var(--text-dim); }
+.hero__role-rot { display: inline-block; overflow: hidden; height: 1.6em; color: var(--text); font-weight: 600; }
+.hero__role-rot span { display: inline-block; }
+.hero__sep { width: 34px; height: 2px; background: var(--leaf); box-shadow: 0 0 10px var(--leaf); }
+.hero__ctas { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: .6rem; }
+.hero__scroll { position: absolute; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom, 0px)); width: 26px; height: 42px; margin-left: -13px; border: 2px solid rgba(234,240,255,.35); border-radius: 20px; }
+.hero__scroll span { position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 4px; background: var(--leaf); animation: scrolldot 1.8s var(--ease-out) infinite; }
+@keyframes scrolldot { 0% { transform: translateY(0); opacity: 1; } 80% { transform: translateY(16px); opacity: 0; } 100% { opacity: 0; } }
+@media (min-width: 761px) { .hero__inner { max-width: var(--maxw); } .hero__roles { max-width: 62%; } }
+@media (max-width: 760px) {
+  .hero { align-items: end; padding-top: 46svh; padding-bottom: 6rem; }
+}
